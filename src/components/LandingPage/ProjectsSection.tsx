@@ -1,19 +1,20 @@
-import { AnimatedWrapper, IButton } from '../shared';
+import { AnimatedWrapper, IButton, SectionHeader } from '../shared';
 import { projects } from '@/services/data';
 import Image from 'next/image';
 import Link from 'next/link';
 
+/**
+ * Projects section - Showcase of developer's work
+ * Displays project cards with descriptions, live links, and source code
+ */
 const ProjectsSection = () => {
   return (
     <section id="projects" className="!min-h-fit w-full max-w-screen">
-      <AnimatedWrapper from="left">
-        <p className="italic font-semibold capitalize">projects</p>
-      </AnimatedWrapper>
-      <AnimatedWrapper from="left">
-        <h2 className="text-3xl lg:text-5xl font-bold uppercase mt-4 mb-10">
-          my projects
-        </h2>
-      </AnimatedWrapper>
+      <SectionHeader 
+        label="projects"
+        title="my projects"
+        className="mb-12"
+      />
       <div className="flex flex-col gap-8 ">
         {projects.map((project, idx) => (
           <AnimatedWrapper key={project.id} from="right" delay={0.1 * idx}>
@@ -36,10 +37,11 @@ const ProjectsSection = () => {
               </div>
               <Image
                 src={project.image}
-                alt={project.title}
+                alt={`${project.title} - Project screenshot`}
                 width={400}
                 height={400}
-                className="w-auto h-auto rounded-2xl  border border-black"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 400px"
+                className="w-full max-w-sm h-auto rounded-2xl border border-black"
               />
             </div>
           </AnimatedWrapper>

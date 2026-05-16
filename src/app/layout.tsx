@@ -1,6 +1,7 @@
 import { IBM_Plex_Sans } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/layouts';
+import { NavigationProvider } from '@/contexts/NavigationContext';
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -75,7 +76,9 @@ export default function RootLayout({
       </head>
       <body className={`${ibmPlexSans.className} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
+          <NavigationProvider>
+            {children}
+          </NavigationProvider>
         </ThemeProvider>
         <SpeedInsights />
         <Analytics />
