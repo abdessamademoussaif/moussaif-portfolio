@@ -1,36 +1,38 @@
 import { personalData } from '@/services/data';
 import Image from 'next/image';
-import { IButton, MyInfo, AnimatedWrapper } from '../shared';
+import { IButton, MyInfo, AnimatedWrapper, SectionHeader } from '../shared';
 import { Mail, MapPin, SquareUserRound } from 'lucide-react';
 import Link from 'next/link';
 import { QuoteDown, Whatsapp } from 'iconsax-reactjs';
 
 const age = new Date().getFullYear() - personalData.birthYear;
 
+/**
+ * About section - Personal introduction and key information
+ * Displays photo, contact info, experience overview, and inspiration quote
+ */
 const AboutSection = () => {
   const { firstName, lastName, phone, email, address } = personalData;
 
   return (
     <section id="about" className="w-full max-w-screen">
-      <AnimatedWrapper from="left" className="mt-16 lg:mt-0">
-        <p className="italic font-semibold capitalize">Nice to meet you!</p>
-      </AnimatedWrapper>
-      <AnimatedWrapper from="left">
-        <h2 className="text-3xl lg:text-5xl font-bold uppercase mt-4 mb-10">
-          Welcome to...
-        </h2>
-      </AnimatedWrapper>
+      <SectionHeader 
+        label="Nice to meet you!"
+        title="Welcome to..."
+        className="mb-12"
+      />
       <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
         <AnimatedWrapper
           from="right"
           className="text-center flex-2/5 flex items-center justify-center flex-col">
           <Image
             src="/images/about.webp"
-            alt="about"
+            alt={`${firstName} ${lastName} - About Photo`}
             width={210}
             height={210}
             priority
-            className="w-auto h-auto border-2 border-fuchsia-400 rounded-full"
+            sizes="(max-width: 640px) 150px, (max-width: 1024px) 180px, 210px"
+            className="w-32 sm:w-40 md:w-48 h-auto border-2 border-fuchsia-400 rounded-full object-cover"
           />
           <h3 className="text-2xl lg:text-4xl font-bold capitalize bg-gradient bg-clip-text text-transparent mt-4 mb-3">
             {firstName} {lastName}

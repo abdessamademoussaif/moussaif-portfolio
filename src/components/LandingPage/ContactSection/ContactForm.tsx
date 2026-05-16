@@ -13,6 +13,8 @@ import { MoveUpRight } from 'lucide-react';
 import { Label } from '@/components/ui';
 import { AnimatedWrapper } from '@/components/shared';
 
+/** Contact form validation schema */
+
 const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!;
 const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!;
 const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!;
@@ -33,6 +35,11 @@ const contactSchema = z.object({
 
 type ContactFormData = z.infer<typeof contactSchema>;
 
+/**
+ * Contact form component for sending messages
+ * Uses EmailJS for email delivery and Zod for validation
+ * Provides real-time feedback on submission status
+ */
 const ContactForm = () => {
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState('');
@@ -64,10 +71,14 @@ const ContactForm = () => {
       if (res.status === 200) {
         setStatus('✅ Message sent successfully!');
         reset();
+        // Clear success message after 5 seconds
+        setTimeout(() => setStatus(''), 5000);
       }
     } catch (error) {
       console.error(error);
       setStatus('❌ Failed to send. Please try again.');
+      // Clear error message after 5 seconds
+      setTimeout(() => setStatus(''), 5000);
     }
     setLoading(false);
   };
@@ -158,7 +169,15 @@ const ContactForm = () => {
           </Button>
         </AnimatedWrapper>
       </form>
-      {status && <p className="mt-4 text-sm">{status}</p>}
+      {status && (
+        <p 
+          className="mt-4 text-sm font-semibold transition-opacity duration-300"
+          role="alert"
+          aria-live="polite"
+        >
+          {status}
+        </p>
+      )}
     </div>
   );
 };

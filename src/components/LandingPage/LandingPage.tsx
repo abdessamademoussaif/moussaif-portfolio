@@ -8,7 +8,10 @@ import { ContactSection } from './ContactSection';
 
 const LandingPage = () => {
   return (
-    <main className="lg:ml-[285px] *:min-h-screen *:pt-8 *:lg:pt-14 *:px-5 *:lg:px-20">
+    <main 
+      className="*:min-h-screen *:pt-20 *:lg:pt-28 *:px-6 *:lg:px-24"
+      style={{ marginLeft: 'var(--sidebar-margin, 0)' }}
+    >
       <HeroSection />
       <AboutSection />
       <ExperienceSection />

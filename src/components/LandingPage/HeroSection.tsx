@@ -3,56 +3,64 @@ import { AnimatedWrapper, IButton } from '../shared';
 import Link from 'next/link';
 import { personalData } from '@/services/data';
 
+/**
+ * Hero section - First impression of the portfolio
+ * Displays developer name, title, and professional image
+ */
 const HeroSection = () => {
   const { firstName, lastName } = personalData;
   
   return (
     <section
-      className="flex flex-col xl:flex-row items-center justify-between w-full max-w-screen gap-8"
+      className="flex flex-col xl:flex-row items-center justify-between w-full max-w-screen gap-12"
       id="home"
       aria-label="Hero section introducing the developer"
     >
-      <article className="mt-16 lg:mt-0 flex-1">
+      <article className="flex-1 flex flex-col gap-8">
         <AnimatedWrapper from="right">
           <h1 
-            className="text-3xl lg:text-5xl uppercase mb-6 max-w-2xl"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold uppercase leading-tight"
             id="hero-heading"
           >
             my name is{' '}
-            <strong className="font-bold bg-gradient bg-clip-text text-transparent">
+            <span className="bg-gradient bg-clip-text text-transparent">
               {firstName} {lastName}
-            </strong>
+            </span>
             ...
           </h1>
         </AnimatedWrapper>
         
-        <AnimatedWrapper from="left">
-          <p 
-            className="text-xl font-bold capitalize mb-10"
-            aria-describedby="hero-heading"
-          >
-            back end developer{' '}
-            <span className="font-normal">based in Morocco</span>
-          </p>
+        <AnimatedWrapper from="left" delay={0.1}>
+          <div className="flex flex-col gap-2">
+            <p className="text-2xl md:text-3xl font-bold capitalize">
+              back end developer
+            </p>
+            <p className="text-lg text-muted-foreground font-medium">
+              based in Morocco
+            </p>
+          </div>
         </AnimatedWrapper>
         
-        <AnimatedWrapper from="right">
+        <AnimatedWrapper from="right" delay={0.2}>
           <Link href="#contacts" aria-label="Navigate to contact section">
             <IButton text="talk with me" />
           </Link>
         </AnimatedWrapper>
       </article>
 
-      <AnimatedWrapper from="left">
-        <div className="xl:mt-0 max-w-120  shrink-0">
-          <Image
-            src="/images/hero.webp"
-            alt={`${firstName} ${lastName}, Back End Developer based in Morocco`}
-            priority
-            width={600}
-            height={520}
-            className="border-2 border-fuchsia-400 rounded-full object-cover w-full h-auto" 
-          />
+      <AnimatedWrapper from="left" delay={0.15}>
+        <div className="flex-1 flex items-center justify-center">
+          <div className="w-full max-w-sm">
+            <Image
+              src="/images/hero.webp"
+              alt={`${firstName} ${lastName}, Back End Developer based in Morocco`}
+              priority
+              width={600}
+              height={520}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 85vw, 500px"
+              className="border-2 border-fuchsia-400 rounded-full object-cover w-full h-auto" 
+            />
+          </div>
         </div>
       </AnimatedWrapper>
     </section>

@@ -115,6 +115,7 @@
   --shadow-2xl: 0px 1px 2px 0px hsl(0 0% 0% / 0.45);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
+  --sidebar-width: 18.75rem; /* 285px */
 }
 
 .dark {
@@ -182,21 +183,63 @@
     letter-spacing: var(--tracking-normal);
     overflow-x: hidden;
   }
+  
+  @media (min-width: 1024px) {
+    body {
+      --sidebar-margin: var(--sidebar-width);
+    }
+  }
+
+  /* Input focus states */
+  input,
+  textarea {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  input:focus,
+  textarea:focus {
+    @apply ring-2 ring-primary/20 border-primary;
+  }
+
+  /* Smooth link transitions */
+  a {
+    @apply transition-colors duration-200 ease-out;
+  }
 }
+/* Scrollbar styling for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
 ::-webkit-scrollbar-thumb {
-  @apply rounded;
-  background-image: linear-gradient(
+  background: linear-gradient(
     180deg,
     #b86adf 0%,
     #ff6c63 52%,
     #ffb147 100%
   );
+  border-radius: 4px;
+  transition: background-color 0.2s ease-in-out;
 }
-::-webkit-scrollbar-track {
-  @apply bg-primary/50;
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    #a85bcf 0%,
+    #ff5d54 52%,
+    #ff9f36 100%
+  );
 }
-::-webkit-scrollbar {
-  @apply w-2 h-2;
+
+/* Firefox scrollbar */
+* {
+  scrollbar-color: var(--gradient-start) var(--background);
+  scrollbar-width: thin;
 }
 html {
   scroll-behavior: smooth;
@@ -215,24 +258,30 @@ html {
 /* NavBar */
 .nav-link {
   position: relative;
+  display: inline-block;
+  font-weight: 500;
+  transition: all 0.3s ease-in-out;
 }
+
 .nav-link.selected {
-  font-weight: bold;
+  font-weight: 700;
 }
+
 .nav-link::after {
   content: '';
   position: absolute;
-  top: 50%;
+  bottom: -4px;
   left: 0;
   width: 0%;
-  height: 4px;
+  height: 3px;
   background-image: var(--gradient);
-  z-index: -1;
-  transition: width 0.15s ease-in-out;
+  border-radius: 2px;
+  transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
 .nav-link.selected::after,
 .nav-link:hover::after {
-  width: 110%;
+  width: 100%;
 }
 
 /* Accordion */
@@ -256,6 +305,15 @@ html {
 }
 
 /* Skills Cards */
+.skill-card {
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
 .skill-card::before {
   height: 100%;
   top: 0;
@@ -263,13 +321,18 @@ html {
   bottom: 0;
   z-index: -1;
   background-color: var(--background);
+  border-radius: 16px;
 }
+
 .skill-card::after {
   z-index: -1;
   height: 0%;
   bottom: -5%;
-  transition: height 0.15s ease-in-out;
+  transition: height 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  opacity: 0.05;
 }
+
 .skill-card::before,
 .skill-card::after {
   content: '';
@@ -278,6 +341,7 @@ html {
   width: 100%;
   border-radius: 16px;
 }
+
 .skill-card:hover::after {
   height: 105%;
 }

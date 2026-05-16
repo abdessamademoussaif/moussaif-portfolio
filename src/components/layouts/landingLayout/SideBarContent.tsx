@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { ThemeSwitch } from '@/components/ui';
 import { socialLinks } from '@/services/data';
 import { AnimatedWrapper } from '@/components/shared';
+import { useNavigation } from '@/contexts/NavigationContext';
 
 const sections = [
   { id: 'home', label: 'Home' },
@@ -18,27 +18,7 @@ interface SideBarContentProps {
 }
 
 const SideBarContent = ({ setOpen }: SideBarContentProps) => {
-  const [selectedLink, setSelectedLink] = useState('home');
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setSelectedLink(entry.target.id);
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-
-    sections.forEach((section) => {
-      const el = document.getElementById(section.id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
+  const { activeSection } = useNavigation();
 
   return (
     <>
@@ -51,22 +31,20 @@ const SideBarContent = ({ setOpen }: SideBarContentProps) => {
             </Link>
           </h1>
 
-      <div className="flex flex-col gap-5 text-lg">
+      <nav className="flex flex-col gap-5 text-lg" aria-label="Main navigation">
         {sections.map((s, i) => (
           <AnimatedWrapper delay={0.15 * i} key={s.id} from="left">
             <Link
-              className={`nav-link ${selectedLink === s.id ? 'selected' : ''}`}
+              className={`nav-link ${activeSection === s.id ? 'selected' : ''}`}
               href={`#${s.id}`}
-              onClick={() => {
-                setSelectedLink(s.id);
-                setOpen(false);
-              }}
+              onClick={() => setOpen(false)}
+              aria-current={activeSection === s.id ? 'page' : undefined}
             >
               {s.label}
             </Link>
           </AnimatedWrapper>
         ))}
-      </div>
+      </nav>
 
       <div className="flex flex-col gap-7.5">
         <AnimatedWrapper from="left">
