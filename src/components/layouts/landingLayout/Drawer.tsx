@@ -1,12 +1,10 @@
 'use client';
 
-import * as React from 'react';
 import {
   DrawerContent,
   DrawerDescription,
   DrawerHeader,
   DrawerTitle,
-  DrawerTrigger,
   Drawer as UIDrawer,
 } from '@/components/ui';
 import SideBarContent from './SideBarContent';
@@ -19,16 +17,15 @@ interface DrawerProps {
 const Drawer = ({ open, setOpen }: DrawerProps) => {
   return (
     <UIDrawer open={open} onOpenChange={setOpen} direction="left">
-      <DrawerContent className="lg:hidden bg-primary text-primary-foreground h-screen fixed top-0 left-0 outline-none w-3/4 max-w-xs">
-        <div className="hidden">
-          <DrawerHeader>
-            <DrawerTitle />
-            <DrawerDescription />
-          </DrawerHeader>
-        </div>
-        <div
-          className="flex flex-col gap-y-4 justify-between w-full bg-primary text-primary-foreground h-screen sticky top-0 overflow-hidden p-12 overflow-y-auto">
-          <SideBarContent setOpen={setOpen} />
+      <DrawerContent
+        id="mobile-navigation"
+        className="fixed inset-y-0 left-0 h-dvh w-[min(20rem,85vw)] rounded-none border-e border-sidebar-border bg-sidebar text-sidebar-foreground outline-none lg:hidden">
+        <DrawerHeader className="sr-only">
+          <DrawerTitle>Navigation</DrawerTitle>
+          <DrawerDescription>Site sections and links</DrawerDescription>
+        </DrawerHeader>
+        <div className="h-full overflow-y-auto px-8 py-10">
+          <SideBarContent onNavigate={() => setOpen(false)} />
         </div>
       </DrawerContent>
     </UIDrawer>

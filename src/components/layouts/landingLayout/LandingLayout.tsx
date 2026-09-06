@@ -1,38 +1,34 @@
 'use client';
-import SideBar from './SideBar';
 
 import { useState } from 'react';
-import Drawer from './Drawer';
-import { HamburgerMenu } from 'iconsax-reactjs';
-import Link from 'next/link';
-import { SocialLinks } from '@/components/shared';
+import { Menu } from 'lucide-react';
 
+import SideBar from './SideBar';
+import Drawer from './Drawer';
+import Logo from './Logo';
 
 const LandingLayout = ({ children }: { children: React.ReactNode }) => {
   const [open, setOpen] = useState(false);
-  return (
-    <div className="flex relative">
-      <SideBar setOpen={setOpen} />
-      <Drawer open={open} setOpen={setOpen} />
-      <div className="flex-1">
-        <div className="lg:hidden px-5 py-4 flex justify-between items-center fixed top-0 start-0 w-full z-50 bg-background/70 backdrop-blur-md border-b border-border">
-          <h1 className="text-xl font-mono font-bold  flex gap-4 ">
 
-            <Link href="/">
-            <span className=' text-fuchsia-600  px-0.5  bg-white'>M</span>
-              oussaif
-               <span className=' text-fuchsia-600  '>.</span>
-            </Link>
-          </h1>
-          <span className="cursor-pointer" onClick={() => setOpen(!open)}>
-            <HamburgerMenu />
-          </span>
-        </div>
-        {children}
-      </div>
-      <div className="hidden lg:block">
-        <SocialLinks />
-      </div>
+  return (
+    <div className="relative min-h-svh">
+      <SideBar />
+      <Drawer open={open} setOpen={setOpen} />
+
+      <header className="fixed inset-x-0 top-0 z-40 flex h-14 items-center justify-between border-b border-border bg-background/80 px-5 backdrop-blur-md lg:hidden">
+        <Logo />
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open navigation menu"
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
+          <Menu className="size-5" aria-hidden="true" />
+        </button>
+      </header>
+
+      {children}
     </div>
   );
 };

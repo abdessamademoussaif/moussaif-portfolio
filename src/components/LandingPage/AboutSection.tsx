@@ -1,99 +1,122 @@
-import { personalData } from '@/services/data';
 import Image from 'next/image';
-import { IButton, MyInfo, AnimatedWrapper } from '../shared';
-import { Mail, MapPin, SquareUserRound } from 'lucide-react';
 import Link from 'next/link';
-import { QuoteDown, Whatsapp } from 'iconsax-reactjs';
+
+import { personalData } from '@/services/data';
+import { AnimatedWrapper, IButton, SectionHeader } from '../shared';
 
 const age = new Date().getFullYear() - personalData.birthYear;
 
+const facts = [
+  { label: 'Location', value: personalData.address },
+  { label: 'Age', value: `${age}` },
+  { label: 'Experience', value: '1+ years' },
+  { label: 'Focus', value: 'Node.js / Spring Boot' },
+  {
+    label: 'Status',
+    value: personalData.available ? 'Available' : 'Unavailable',
+    accent: personalData.available,
+  },
+  {
+    label: 'Contact',
+    value: 'Say hello',
+    href: '#contacts',
+  },
+];
+
 const AboutSection = () => {
-  const { firstName, lastName, phone, email, address } = personalData;
+  const { firstName, lastName, cvViewUrl } = personalData;
 
   return (
-    <section id="about" className="w-full max-w-screen">
-      <AnimatedWrapper from="left" className="mt-16 lg:mt-0">
-        <p className="italic font-semibold capitalize">Nice to meet you!</p>
-      </AnimatedWrapper>
-      <AnimatedWrapper from="left">
-        <h2 className="text-3xl lg:text-5xl font-bold uppercase mt-4 mb-10">
-          Welcome to...
-        </h2>
-      </AnimatedWrapper>
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
-        <AnimatedWrapper
-          from="right"
-          className="text-center flex-2/5 flex items-center justify-center flex-col">
-          <Image
-            src="/images/about.webp"
-            alt="about"
-            width={210}
-            height={210}
-            priority
-            className="w-auto h-auto border-2 border-fuchsia-400 rounded-full"
-          />
-          <h3 className="text-2xl lg:text-4xl font-bold capitalize bg-gradient bg-clip-text text-transparent mt-4 mb-3">
-            {firstName} {lastName}
-          </h3>
-          <p className="text-xl font-bold capitalize mb-10">
-            back end developer{' '}
-            <span className="font-normal">based in Morocco</span>
-          </p>
-          <Link
-            href="https://drive.google.com/file/d/1wLdgztOVqAtVIC4YG-MW0UMCBgZnLC_U/view?usp=sharing"
-            target="_blank">
-            <IButton text="view my cv" />
-          </Link>
-        </AnimatedWrapper>
-        <div className="flex flex-col gap-10 flex-3/5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-2 gap-4  pb-10 border-b border-border">
-            <AnimatedWrapper from="left">
-              <Link href={`https://wa.me/${phone}`} target="_blank">
-                <MyInfo text={phone} icon={<Whatsapp variant="Outline" />} />
-              </Link>
-            </AnimatedWrapper>
-            <AnimatedWrapper from="left" delay={0.15}>
-              <MyInfo text={`${age} yrs`} icon={<SquareUserRound />} />
-            </AnimatedWrapper>
-            <AnimatedWrapper from="left" delay={0.3} >
-              <Link href={`mailto:${email}`} target="_blank">
-                <MyInfo text={email} icon={<Mail />} />
-              </Link>
-            </AnimatedWrapper>
-            <AnimatedWrapper from="left" delay={0.45}>
-              <MyInfo text={address} icon={<MapPin />} />
-            </AnimatedWrapper>
-          </div>
-          <AnimatedWrapper from="right" className="flex flex-col gap-4">
-            <div className="flex flex-col gap-4">
-              <p className="flex items-center gap-2 font-bold">
-                <span className="font-bold text-5xl bg-gradient bg-clip-text text-transparent">
-                  1+
-                </span>
-                <span className="italic font-bold">
-                  Years <br /> experience...
-                </span>
-              </p>
-              <p>
-                Hello, my name is{' '}
-                <span className="text-gradient-start">
-                  {firstName} {lastName}
-                </span>
-                . I am a Backend Developer with practical experience in designing and
-                developing scalable, secure, and high-performance server-side applications
-                using JavaScript (Node.js) and Java (Spring Boot).
-              </p>
+    <section
+      id="about"
+      className="scroll-mt-14 border-t border-border py-20 md:py-28"
+      aria-labelledby="about-heading">
+      <SectionHeader
+        headingId="about-heading"
+        eyebrow="About"
+        title="Nice to meet you."
+      />
 
-            </div>
-          </AnimatedWrapper>
-          <AnimatedWrapper from="left">
-            <p className="flex items-center gap-2 bg-primary text-primary-foreground p-5 italic font-semibold rounded-xl">
-              <QuoteDown size="46" color="#555" variant="Bold" />
-              &quot;Behind every beautiful UI, there’s a backend quietly <br />
-              doing the heavy lifting.&quot;
+      <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
+        <div className="flex flex-col gap-6 leading-relaxed text-muted-foreground">
+          <AnimatedWrapper>
+            <p className="text-pretty text-lg text-foreground">
+              I&apos;m {firstName} {lastName}, a backend developer from{' '}
+              {personalData.address}. I design and develop scalable, secure and
+              high-performance server-side applications with JavaScript
+              (Node.js) and Java (Spring Boot).
             </p>
           </AnimatedWrapper>
+          <AnimatedWrapper delay={0.08}>
+            <p className="text-pretty">
+              I&apos;ve completed practical internships and shipped real-world
+              backend projects that are deployed and used online. I care about
+              API design, performance, and writing clean code that the next
+              engineer can read &mdash; and I&apos;m always looking for teams
+              where I can contribute to systems that need to scale.
+            </p>
+          </AnimatedWrapper>
+          <AnimatedWrapper delay={0.16}>
+            <blockquote className="border-l-2 border-brand pl-5 text-pretty italic text-foreground">
+              &ldquo;Behind every beautiful UI, there&apos;s a backend quietly
+              doing the heavy lifting.&rdquo;
+            </blockquote>
+          </AnimatedWrapper>
+          <AnimatedWrapper delay={0.24}>
+            <div className="pt-2">
+              <IButton
+                href={cvViewUrl}
+                external
+                text="View my CV"
+                variant="outline"
+              />
+            </div>
+          </AnimatedWrapper>
         </div>
+
+        <AnimatedWrapper from="right" delay={0.1}>
+          <div className="overflow-hidden rounded-xl border border-border bg-card">
+            <div className="relative aspect-4/3 border-b border-border bg-muted">
+              <Image
+                src="/images/about.webp"
+                alt={`Portrait of ${firstName} ${lastName}`}
+                fill
+                sizes="(min-width: 1024px) 320px, 100vw"
+                className="object-cover object-top"
+              />
+            </div>
+            <dl className="divide-y divide-border font-mono text-sm">
+              {facts.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="flex items-center justify-between gap-4 px-4 py-3">
+                  <dt className="text-xs uppercase tracking-wider text-muted-foreground">
+                    {fact.label}
+                  </dt>
+                  <dd className="truncate text-right">
+                    {fact.href ? (
+                      <Link
+                        href={fact.href}
+                        className="underline-offset-4 transition-colors hover:text-brand hover:underline">
+                        {fact.value}
+                      </Link>
+                    ) : fact.accent ? (
+                      <span className="inline-flex items-center gap-2 text-success">
+                        <span
+                          className="size-1.5 rounded-full bg-success"
+                          aria-hidden="true"
+                        />
+                        {fact.value}
+                      </span>
+                    ) : (
+                      fact.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </AnimatedWrapper>
       </div>
     </section>
   );

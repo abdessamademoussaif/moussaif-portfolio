@@ -1,45 +1,63 @@
-import { IButton } from '../shared';
-import { AnimatedWrapper } from '@/components/shared';
-import { experiences } from '@/services/data';
-import Link from 'next/link';
+import { experiences, personalData } from '@/services/data';
+import { AnimatedWrapper, IButton, SectionHeader } from '../shared';
 
 const ExperienceSection = () => {
   return (
-    <section className="flex flex-col !min-h-fit lg:flex-row items-center justify-between gap-10 mt-10 bg-gradient text-primary-foreground pb-[2rem] lg:pb-[3.5rem] w-full max-w-screen">
-      <div className="flex-1 flex flex-col items-start">
-        <AnimatedWrapper from="right">
-          <p className="italic font-semibold capitalize mr-1">experience</p>
-        </AnimatedWrapper>
-        <AnimatedWrapper from="right">
-          <h2 className="text-3xl lg:text-5xl font-bold uppercase mt-4 mb-10">
-            my experience
-          </h2>
-        </AnimatedWrapper>
-        <AnimatedWrapper from="right">
-          <p className="mb-10">
-            I have completed practical internships and developed real-world backend projects successfully deployed online. Skilled in API development and integration, performance optimization, and writing clean, maintainable code, I’m eager to contribute to scalable systems and collaborative engineering teams while continuously growing in a professional environment.
-          </p>
-        </AnimatedWrapper>
-        <AnimatedWrapper from="right">
-          <Link
-            href="https://drive.usercontent.google.com/u/0/uc?id=1wLdgztOVqAtVIC4YG-MW0UMCBgZnLC_U&export=download"
-            download>
-            <IButton text="download my cv" />
-          </Link>
-        </AnimatedWrapper>
-      </div>
-      <div className="flex-1 flex justify-center flex-col gap-10 w-full">
-        {experiences.map((ex,i) => (
-          <AnimatedWrapper from="left" delay={i * 0.15} key={i}>
-            <div className="border-b border-border pb-4">
-              <p className="capitalize text-lg flex justify-between items-center mb-3">
-                <span> {ex.date}</span>
-                <span> {ex.company}</span>
-              </p>
-              <h2 className="text-2xl font-bold">{ex.title}</h2>
-            </div>
+    <section
+      id="experience"
+      className="scroll-mt-14 border-t border-border py-20 md:py-28"
+      aria-labelledby="experience-heading">
+      <div className="grid gap-12 lg:grid-cols-[20rem_1fr] lg:gap-16">
+        <div className="flex flex-col gap-8 lg:sticky lg:top-24 lg:self-start">
+          <SectionHeader
+            headingId="experience-heading"
+            eyebrow="Experience"
+            title="Where I've worked."
+            description="Internships and freelance work where I shipped real backend systems to production."
+          />
+          <AnimatedWrapper delay={0.1}>
+            <IButton
+              href={personalData.cvDownloadUrl}
+              external
+              text="Download CV"
+              variant="outline"
+            />
           </AnimatedWrapper>
-        ))}
+        </div>
+
+        <ol className="relative ml-1.5 border-l border-border">
+          {experiences.map((ex, i) => (
+            <li key={ex.title + ex.company} className="relative pb-12 pl-8 last:pb-0">
+              <span
+                className="bg-gradient absolute -left-[5px] top-2 size-[9px] rounded-full ring-4 ring-background"
+                aria-hidden="true"
+              />
+              <AnimatedWrapper delay={i * 0.1}>
+                <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                  {ex.date}
+                </p>
+                <h3 className="mt-2 text-xl font-semibold tracking-tight">
+                  {ex.title}
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {ex.company} &middot; {ex.type}
+                </p>
+                <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-muted-foreground">
+                  {ex.description}
+                </p>
+                <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+                  {ex.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-md border border-border bg-card px-2 py-1 font-mono text-[11px] text-muted-foreground">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </AnimatedWrapper>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

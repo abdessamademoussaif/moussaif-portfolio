@@ -1,43 +1,56 @@
-import { skills } from '@/services/data';
-import { AnimatedWrapper } from '../shared';
 import Image from 'next/image';
+
+import { skillCategories, skills } from '@/services/data';
+import { cn } from '@/lib/utils';
+import { AnimatedWrapper, SectionHeader } from '../shared';
 
 const SkillsSection = () => {
   return (
-    <section className="!min-h-fit mt-10 bg-gradient text-primary-foreground pb-[2rem] lg:pb-[3.5rem] w-full max-w-screen">
-      <AnimatedWrapper from="left">
-        <p className="italic font-semibold capitalize">skills</p>
-      </AnimatedWrapper>
-      <AnimatedWrapper from="left">
-        <h2 className="text-3xl lg:text-5xl font-bold uppercase mt-4 mb-10">
-          my skills
-        </h2>
-      </AnimatedWrapper>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-6 justify-center">
-        {skills.map((skill) => (
-          <AnimatedWrapper key={skill.id} delay={0.05 * skill.id} from="left">
-            <div className="flex flex-col items-center justify-center gap-4 p-4 rounded-2xl text-primary *:first:size-20 *:first:object-contain relative skill-card after:bg-primary/25 before:shadow-md overflow-hidden">
-              <Image
-                src={skill.imgSrc}
-                alt={skill.name}
-                width={80}
-                height={80}
-                className={
-                  skill.name === 'Next.js'
-                    ? 'dark:bg-primary dark:rounded-full'
-                    : skill.name === 'GitHub'
-                    ? 'dark:bg-primary dark:rounded-full dark:p-1'
-                    : skill.name === 'Express'
-                    ? 'dark:bg-primary dark:rounded-2xl dark:p-1'
-                    : ''
-                }
-              />
-              <span className="font-semibold uppercase text-base">
-                {skill.name}
-              </span>
-            </div>
-          </AnimatedWrapper>
-        ))}
+    <section
+      id="skills"
+      className="scroll-mt-14 border-t border-border py-20 md:py-28"
+      aria-labelledby="skills-heading">
+      <SectionHeader
+        headingId="skills-heading"
+        eyebrow="Skills"
+        title="Tools I work with."
+        description="The languages, frameworks and tooling I reach for when building and shipping backend systems."
+      />
+
+      <div className="mt-12 flex flex-col divide-y divide-border">
+        {skillCategories.map((category, i) => {
+          const items = skills.filter((s) => s.category === category);
+          if (items.length === 0) return null;
+          return (
+            <AnimatedWrapper
+              key={category}
+              delay={i * 0.06}
+              className="grid gap-4 py-6 first:pt-0 last:pb-0 md:grid-cols-[10rem_1fr]">
+              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground md:pt-3">
+                {category}
+              </h3>
+              <ul className="flex flex-wrap gap-2">
+                {items.map((skill) => (
+                  <li
+                    key={skill.id}
+                    className="flex items-center gap-2.5 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium transition-colors hover:border-muted-foreground/50">
+                    <Image
+                      src={skill.imgSrc}
+                      alt=""
+                      width={20}
+                      height={20}
+                      className={cn(
+                        'size-5 object-contain',
+                        skill.invertOnDark && 'dark:invert'
+                      )}
+                    />
+                    {skill.name}
+                  </li>
+                ))}
+              </ul>
+            </AnimatedWrapper>
+          );
+        })}
       </div>
     </section>
   );

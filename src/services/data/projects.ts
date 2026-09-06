@@ -3,8 +3,8 @@ export const projects = [
     id: '1',
     title: 'Vehicle Booking Management System',
     description:
-      'A modern vehicle reservation platform built with React.js, Tailwind CSS, and a Node.js API. Features include vehicle listing, booking, user roles, and secure authentication. Optimized UI and responsive design for real-world fleet management use.',
-    technologies: ['React.js', 'NodeJs','MongoDB', 'Bootstrap'],
+      'A vehicle reservation platform with vehicle listings, bookings, user roles and secure authentication. Built for real-world fleet management with a Node.js API and a responsive React front end.',
+    technologies: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT'],
     image: '/images/vehicle-booking-management -system.webp',
     demoLink: 'https://rent-vehicle-front-end.vercel.app/',
     githubLink: 'https://github.com/abdessamademoussaif/EasyTran-project',
@@ -13,8 +13,8 @@ export const projects = [
     id: '2',
     title: 'Modern Blog Platform',
     description:
-      'A full-stack blog platform built using Next.js, Node.js, and MongoDB. Features: post creation, editing, deletion, image upload, and a responsive reading experience. Focused on clean architecture, SEO optimization, and smooth UI/UX. Deployed online to ensure real-world usability.',
-    technologies: ['Next.js', 'NodeJs', 'MongoDB', 'Tailwind CSS', 'JavaScript'],
+      'A full-stack blog platform with post creation, editing, image upload and a fast reading experience. Focused on clean architecture and SEO, deployed and used online.',
+    technologies: ['Next.js', 'Node.js', 'MongoDB', 'Tailwind CSS'],
     image: '/images/modern-blog-platform.webp',
     demoLink: 'https://m-blog-client.vercel.app/',
     githubLink: 'https://github.com/abdessamademoussaif/blog-platform',

@@ -5,17 +5,21 @@ import { ServicesSection } from './ServicesSection';
 import SkillsSection from './SkillsSection';
 import ProjectsSection from './ProjectsSection';
 import { ContactSection } from './ContactSection';
+import Footer from './Footer';
 
 const LandingPage = () => {
   return (
-    <main className="lg:ml-[285px] *:min-h-screen *:pt-8 *:lg:pt-14 *:px-5 *:lg:px-20">
-      <HeroSection />
-      <AboutSection />
-      <ExperienceSection />
-      <ServicesSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <ContactSection />
+    <main className="pt-14 lg:pl-72 lg:pt-0">
+      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8 lg:px-12">
+        <HeroSection />
+        <AboutSection />
+        <ExperienceSection />
+        <ServicesSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <ContactSection />
+        <Footer />
+      </div>
     </main>
   );
 };

@@ -1,17 +1,12 @@
-'use client';
-
 import SideBarContent from './SideBarContent';
 
-interface SideBarProps {
-  setOpen: (open: boolean) => void;
-}
-
-const SideBar = ({ setOpen }: SideBarProps) => {
+const SideBar = () => {
   return (
-    <div
-      className="hidden lg:flex flex-col gap-y-4 justify-between w-71.25 bg-primary text-primary-foreground h-screen fixed start-0 top-0 overflow-hidden  p-12 z-50 overflow-y-auto">
-      <SideBarContent setOpen={setOpen} />
-    </div>
+    <aside className="fixed inset-y-0 start-0 z-40 hidden w-72 flex-col border-e border-sidebar-border bg-sidebar text-sidebar-foreground lg:flex">
+      <div className="h-full overflow-y-auto px-8 py-10">
+        <SideBarContent />
+      </div>
+    </aside>
   );
 };
 

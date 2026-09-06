@@ -5,17 +5,18 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import emailjs from '@emailjs/browser';
+import { CircleAlert, CircleCheck, LoaderCircle, ArrowRight } from 'lucide-react';
 
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { MoveUpRight } from 'lucide-react';
 import { Label } from '@/components/ui';
-import { AnimatedWrapper } from '@/components/shared';
+import { cn } from '@/lib/utils';
 
 const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!;
 const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!;
 const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!;
+
 const contactSchema = z.object({
   name: z
     .string()
@@ -24,7 +25,7 @@ const contactSchema = z.object({
   email: z
     .string()
     .nonempty({ message: 'Email is required' })
-    .email({ message: 'Invalid email' }),
+    .email({ message: 'Enter a valid email address' }),
   message: z
     .string()
     .nonempty({ message: 'Message is required' })
@@ -32,10 +33,11 @@ const contactSchema = z.object({
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
+type Status = { type: 'success' | 'error'; text: string } | null;
 
 const ContactForm = () => {
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState<Status>(null);
 
   const {
     register,
@@ -44,121 +46,141 @@ const ContactForm = () => {
     formState: { errors },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
-    defaultValues: {
-      name: '',
-      email: '',
-      message: '',
-    },
+    defaultValues: { name: '', email: '', message: '' },
   });
 
   const onSubmit = async (values: ContactFormData) => {
     setLoading(true);
-    setStatus('Sending...');
+    setStatus(null);
     try {
-      const res = await emailjs.send(
-        serviceId,
-        templateId,
-        { ...values },
-        publicKey
-      );
+      const res = await emailjs.send(serviceId, templateId, { ...values }, publicKey);
       if (res.status === 200) {
-        setStatus('✅ Message sent successfully!');
+        setStatus({
+          type: 'success',
+          text: 'Message sent. I will get back to you soon.',
+        });
         reset();
+      } else {
+        throw new Error(`Unexpected status ${res.status}`);
       }
     } catch (error) {
       console.error(error);
-      setStatus('❌ Failed to send. Please try again.');
+      setStatus({
+        type: 'error',
+        text: 'Something went wrong. Please try again or email me directly.',
+      });
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   return (
-    <div className="flex flex-col bg-gradient py-10 px-12 rounded-2xl text-background w-full">
-      <AnimatedWrapper from="left">
-        <h2 className="text-3xl lg:text-5xl font-bold uppercase mb-6">
-          Any projects?
-        </h2>
-      </AnimatedWrapper>
-      <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
-        <AnimatedWrapper from="left">
-          <Label
-            htmlFor="name"
-            className={`uppercase text-sm text-background ${
-              errors.name && 'text-error'
-            }`}>
-            Name
-          </Label>
-          <Input
-            id="name"
-            type="text"
-            placeholder="Your name"
-            className={`text-background ${errors.name && 'border-error'}`}
-            {...register('name')}
-          />
-          {errors.name && (
-            <p className="text-error text-xs mt-1">{errors.name.message}</p>
-          )}
-        </AnimatedWrapper>
+    <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
+      <div className="mb-6 flex flex-col gap-1">
+        <h3 className="text-xl font-semibold tracking-tight">Send a message</h3>
+        <p className="text-sm text-muted-foreground">
+          Tell me a little about what you are working on.
+        </p>
+      </div>
 
-        <AnimatedWrapper from="left">
-          <Label
-            htmlFor="email"
-            className={`uppercase text-sm text-background ${
-              errors.email && 'text-error'
-            }`}>
-            Email
-          </Label>
-          <Input
-            id="email"
-            type="email"
-            placeholder="Your email"
-            className={`text-background ${errors.email && 'border-error'}`}
-            {...register('email')}
-          />
-          {errors.email && (
-            <p className="text-error text-xs mt-1">{errors.email.message}</p>
-          )}
-        </AnimatedWrapper>
+      <form className="flex flex-col gap-5" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="name" className="font-mono text-xs uppercase tracking-wider">
+              Name
+            </Label>
+            <Input
+              id="name"
+              type="text"
+              autoComplete="name"
+              placeholder="Jane Doe"
+              aria-invalid={!!errors.name}
+              aria-describedby={errors.name ? 'name-error' : undefined}
+              {...register('name')}
+            />
+            {errors.name && (
+              <p id="name-error" className="text-xs text-destructive">
+                {errors.name.message}
+              </p>
+            )}
+          </div>
 
-        <AnimatedWrapper from="left">
-          <Label
-            htmlFor="message"
-            className={`uppercase text-sm text-background ${
-              errors.message && 'text-error'
-            }`}>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="email" className="font-mono text-xs uppercase tracking-wider">
+              Email
+            </Label>
+            <Input
+              id="email"
+              type="email"
+              autoComplete="email"
+              placeholder="jane@company.com"
+              aria-invalid={!!errors.email}
+              aria-describedby={errors.email ? 'email-error' : undefined}
+              {...register('email')}
+            />
+            {errors.email && (
+              <p id="email-error" className="text-xs text-destructive">
+                {errors.email.message}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="message" className="font-mono text-xs uppercase tracking-wider">
             Message
           </Label>
           <Textarea
             id="message"
-            placeholder="Write your message..."
-            className={`resize-none text-background overflow-y-auto break-words break-all ${
-              errors.message && 'border-error'
-            }`}
-            rows={4}
+            placeholder="What are you building, and how can I help?"
+            rows={5}
+            aria-invalid={!!errors.message}
+            aria-describedby={errors.message ? 'message-error' : undefined}
+            className="resize-y"
             {...register('message')}
           />
           {errors.message && (
-            <p className="text-error text-xs mt-1">{errors.message.message}</p>
+            <p id="message-error" className="text-xs text-destructive">
+              {errors.message.message}
+            </p>
           )}
-        </AnimatedWrapper>
+        </div>
 
-        <AnimatedWrapper from="left">
-          <Button
-            type="submit"
-            size="lg"
-            className="group cursor-pointer capitalize rounded"
-            disabled={loading}>
-            Submit
-            <MoveUpRight
-              className="-me-1 w-fit transition-transform duration-150 group-hover:translate-x-1 bg-gradient size-6"
-              size={24}
-              color="var(--primary-foreground)"
-              aria-hidden="true"
-            />
+        <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
+          <Button type="submit" size="lg" className="group" disabled={loading}>
+            {loading ? (
+              <>
+                Sending
+                <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+              </>
+            ) : (
+              <>
+                Send message
+                <ArrowRight
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </>
+            )}
           </Button>
-        </AnimatedWrapper>
+
+          {status && (
+            <p
+              role="status"
+              className={cn(
+                'flex items-center gap-2 text-sm',
+                status.type === 'success' ? 'text-success' : 'text-destructive'
+              )}>
+              {status.type === 'success' ? (
+                <CircleCheck className="size-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <CircleAlert className="size-4 shrink-0" aria-hidden="true" />
+              )}
+              {status.text}
+            </p>
+          )}
+        </div>
       </form>
-      {status && <p className="mt-4 text-sm">{status}</p>}
     </div>
   );
 };
